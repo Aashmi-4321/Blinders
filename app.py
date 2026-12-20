@@ -90,7 +90,7 @@ def ask_gemini(question, history):
 
 
 # ---------- The web page ----------
-st.set_page_config(page_title="CineTalk, a movie chatbot")
+st.set_page_config(page_title="MovieBuzz, movie chatbot")
 st.title("MovieBuzz: Your guide to the cinemas")
 st.write("Type a question about movies in the box at the bottom and press Enter.")
 
