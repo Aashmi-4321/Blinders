@@ -1,4 +1,5 @@
 import re
+import os
 import time
 import pandas as pd
 import streamlit as st
@@ -6,9 +7,18 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
-client = genai.Client()
 MODEL = "gemini-3.5-flash"
+load_dotenv()
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = None
+if not api_key:
+    st.error("The API key is missing. Please add GEMINI_API_KEY in the app Secrets.")
+    st.stop()
+client = genai.Client(api_key=api_key)
 
 # Words we ignore when searching
 STOP = set("""a an the of in on at to for and or is are was were what which who
