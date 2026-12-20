@@ -98,14 +98,9 @@ def cached_answer(question):
 STARTERS = ["Surprise me with a movie", "Best Tamil movies", "Recommend a comedy", "Recommend a drama"]
 
 
-def welcome_pick():
-    pool = rich[rich["imdb_votes"] > 5000].dropna(subset=["runtime_min", "year", "plot"])
-    top = pool.sort_values("imdb_rating", ascending=False).iloc[0]
-    hours, rest = divmod(int(top["runtime_min"]), 60)
-    first = str(top["plot"]).split(". ")[0].strip().rstrip(".") + "."
-    return (f"Welcome to MovieBuzz. Here is a movie to start with. {top['title']}, from {int(top['year'])}, "
-            f"rated {top['imdb_rating']} out of 10. It runs {hours} hours and {rest} minutes. {first} "
-            "Press a button below for more, or type your own question in the box at the bottom.")
+def welcome_message():
+    return ("Welcome to MovieBuzz. Press one of the four buttons below for an instant answer, "
+            "or type your own question in the box at the bottom.")
 
 
 # ---------- The web page ----------
@@ -113,7 +108,7 @@ st.set_page_config(page_title="MovieBuzz: Your Cinema Guide")
 st.title("MovieBuzz: Your guide to Movies")
 
 if "messages" not in st.session_state:
-    st.session_state.messages = [{"role": "assistant", "content": welcome_pick()}]
+    st.session_state.messages = [{"role": "assistant", "content": welcome_message()}]
 
 for m in st.session_state.messages:
     with st.chat_message(m["role"]):
