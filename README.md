@@ -23,7 +23,11 @@ https://blinders-ngri9jameytw7c3y2bnxrq.streamlit.app/
 
 ## Dataset credit
 Dataset: added to repository as imdb_movies_1000_votes.cvs and movies.cvs
+
 Source: https://blindbuild.thefableclub.com/brief
+
 Licence: LICENCE
+
 Provided by The Fable Club.
+
 Made by Team Two Broken Braincells.
