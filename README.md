@@ -1,4 +1,5 @@
-# MovieBuzz: An AI assistant guide to the cinema world
+# 
+<h1 align="center">MovieBuzz: An AI assistant guide to the cinema world.</h1>
 
 A chatbot that assists visually impared students to explore and search for movies, making it easily accissibke for the users to enjoy moives.
 
